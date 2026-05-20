@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ClassPulse</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+transition:.25s;
+}
+
+:root{
+--gold:#d4af37;
+--blue:#d9ecff;
+--white:#fff;
+--dark:#222;
+}
+
+body{
+background:#fdf8f2;
+color:var(--dark);
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:white;
+box-shadow:0 4px 15px rgba(0,0,0,.06);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:32px;
+font-weight:bold;
+color:var(--gold);
+}
+
+.login-btn{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:var(--gold);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.login-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 18px rgba(212,175,55,.25);
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+background:linear-gradient(to right,#fdf8f2,#d9ecff);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:0 8%;
+}
+
+.hero-content h1{
+font-size:75px;
+margin-bottom:25px;
+}
+
+.hero-content span{
+color:var(--gold);
+}
+
+.hero-content p{
+max-width:900px;
+margin:auto;
+line-height:1.9;
+font-size:18px;
+color:#555;
+}
+
+/* SECTION */
+
+.section{
+padding:90px 8%;
+}
+
+.title{
+text-align:center;
+margin-bottom:40px;
+}
+
+.title h2{
+font-size:50px;
+margin-bottom:18px;
+}
+
+.title p{
+max-width:850px;
+margin:auto;
+line-height:1.8;
+color:#666;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-top:50px;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.06);
+cursor:pointer;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-7px);
+}
+
+.card h3{
+margin-bottom:15px;
+color:var(--gold);
+}
+
+.card p{
+line-height:1.8;
+color:#555;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:40px;
+background:white;
+margin-top:40px;
+}
+
+footer p{
+margin-top:10px;
+color:#666;
+}
+
+/* MODAL */
+
+.auth-modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.5);
+backdrop-filter:blur(8px);
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.auth-box{
+width:90%;
+max-width:420px;
+padding:40px;
+border-radius:30px;
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.3);
+box-shadow:0 8px 30px rgba(0,0,0,.15);
+}
+
+.auth-box h2{
+text-align:center;
+margin-bottom:25px;
+color:var(--gold);
+font-size:36px;
+}
+
+.auth-box input{
+width:100%;
+padding:16px;
+margin-bottom:18px;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,.7);
+font-size:16px;
+outline:none;
+}
+
+.main-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+background:var(--gold);
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.main-btn:hover{
+transform:translateY(-3px);
+}
+
+.switch-text{
+margin-top:18px;
+text-align:center;
+color:#555;
+}
+
+.switch-text span{
+color:var(--gold);
+font-weight:bold;
+cursor:pointer;
+}
+
+/* DASHBOARD */
+
+#website,
+#teacherWebsite{
+display:none;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:260px 1fr;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+background:var(--gold);
+color:white;
+min-height:100vh;
+padding:30px;
+}
+
+.sidebar h2{
+margin-bottom:30px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar li{
+margin-bottom:20px;
+font-size:18px;
+cursor:pointer;
+padding:10px;
+border-radius:10px;
+}
+
+.sidebar li:hover{
+padding-left:18px;
+background:rgba(255,255,255,.15);
+}
+
+/* MAIN */
+
+.main{
+padding:40px;
+background:#f8f8f8;
+min-height:100vh;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+.stat-box{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.06);
+}
+
+.stat-box h3{
+margin-bottom:10px;
+color:var(--gold);
+}
+
+.stat-box p{
+font-size:20px;
+font-weight:bold;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+table th,
+table td{
+padding:15px;
+border-bottom:1px solid #ddd;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero-content h1{
+font-size:50px;
+}
+
+.dashboard{
+grid-template-columns:1fr;
+}
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.sidebar{
+min-height:auto;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SUMMARY -->
+
+<div id="summaryPage">
+
+<nav>
+
+<div class="logo">
+ClassPulse
+</div>
+
+<button class="login-btn"
+onclick="openLogin()">
+
+Login
+
+</button>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Class<span>Pulse</span>
+</h1>
+
+<p>
+ClassPulse helps students and faculty manage attendance, marks, announcements and academic performance using one modern dashboard system.
+</p>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="title">
+
+<h2>Why ClassPulse?</h2>
+
+<p>
+This platform simplifies academic management systems using modern database concepts.
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Main Purpose</h3>
+<p>Modern academic management system.</p>
+</div>
+
+<div class="card">
+<h3>Inputs</h3>
+<p>Attendance, marks, subjects, announcements.</p>
+</div>
+
+<div class="card">
+<h3>Outputs</h3>
+<p>Performance analytics and academic reports.</p>
+</div>
+
+<div class="card">
+<h3>Future Enhancements</h3>
+<p>AI analytics, cloud storage and mobile applications.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="title">
+<h2>Project Developers</h2>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Aditya</h3>
+<p>B.Tech 2nd Year IT</p>
+<p>Frontend + Full Stack Developer</p>
+</div>
+
+<div class="card">
+<h3>Santosh</h3>
+<p>B.Tech 2nd Year IT</p>
+<p>SQL Database Developer</p>
+</div>
+
+<div class="card">
+<h3>Tanveer</h3>
+<p>B.Tech 2nd Year IT</p>
+<p>Backend + Analytics Developer</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>ClassPulse</h2>
+
+<p>
+Empowering smarter academic management.
+</p>
+
+</footer>
+
+</div>
+
+<!-- STUDENT AUTH -->
+
+<div class="auth-modal" id="authModal">
+
+<div class="auth-box">
+
+<!-- LOGIN -->
+
+<div id="loginForm">
+
+<h2>Welcome Back</h2>
+
+<input type="text"
+id="loginUsername"
+placeholder="Enter Username">
+
+<input type="password"
+id="loginPassword"
+placeholder="Enter Password">
+
+<button class="main-btn"
+onclick="loginUser()">
+
+Login
+
+</button>
+
+<p class="switch-text">
+New here?
+<span onclick="showRegister()">
+Create Account
+</span>
+</p>
+
+<p class="switch-text">
+Faculty Member?
+<span onclick="openTeacherLogin()">
+Teacher Login
+</span>
+</p>
+
+</div>
+
+<!-- REGISTER -->
+
+<div id="registerForm"
+style="display:none;">
+
+<h2>Create Account</h2>
+
+<input type="text"
+id="registerUsername"
+placeholder="Choose Username">
+
+<input type="password"
+id="registerPassword"
+placeholder="Create Password">
+
+<button class="main-btn"
+onclick="registerUser()">
+
+Register
+
+</button>
+
+<p class="switch-text">
+Already have account?
+<span onclick="showLogin()">
+Login
+</span>
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TEACHER LOGIN -->
+
+<div class="auth-modal" id="teacherModal">
+
+<div class="auth-box">
+
+<h2>Teacher Login</h2>
+
+<input type="text"
+id="teacherUsername"
+placeholder="Teacher Username">
+
+<input type="password"
+id="teacherPassword"
+placeholder="Teacher Password">
+
+<button class="main-btn"
+onclick="teacherLogin()">
+
+Login
+
+</button>
+
+</div>
+
+</div>
+
+<!-- STUDENT WEBSITE -->
+
+<div id="website">
+
+<nav>
+
+<div class="logo">
+ClassPulse Dashboard
+</div>
+
+</nav>
+
+<div class="dashboard">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Menu</h2>
+
+<ul>
+
+<li onclick="showPage('homePage')">
+Home
+</li>
+
+<li onclick="showPage('attendancePage')">
+Attendance
+</li>
+
+<li onclick="showPage('marksPage')">
+Academic Results
+</li>
+
+<li onclick="showPage('analyticsPage')">
+Performance Analytics
+</li>
+
+<li onclick="showPage('announcementsPage')">
+Announcements
+</li>
+
+<li onclick="logoutUser()">
+Logout
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- HOME -->
+
+<div id="homePage" class="page">
+
+<h1>Student Dashboard</h1>
+
+<p>
+Academic records and analytics will appear here.
+</p>
+
+<div class="stats">
+
+<div class="stat-box">
+<h3>Attendance</h3>
+<p id="attendanceText">0%</p>
+</div>
+
+<div class="stat-box">
+<h3>Total Marks</h3>
+<p id="marksText">0</p>
+</div>
+
+<div class="stat-box">
+<h3>Subjects</h3>
+<p id="subjectsText">0</p>
+</div>
+
+<div class="stat-box">
+<h3>Performance</h3>
+<p id="performanceText">No Data</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- ATTENDANCE -->
+
+<div id="attendancePage"
+class="page"
+style="display:none;">
+
+<h1>Attendance</h1>
+
+<div class="card">
+
+<p>
+Attendance records will appear here.
+</p>
+
+<br>
+
+<p>
+Attendance Percentage : 0%
+</p>
+
+</div>
+
+</div>
+
+<!-- MARKS -->
+
+<div id="marksPage"
+class="page"
+style="display:none;">
+
+<h1>Academic Results</h1>
+
+<div class="cards">
+
+<div class="card"
+onclick="openSubject('DBMS')">
+
+<h3>DBMS</h3>
+
+<p id="dbmsMarks">
+Marks not updated yet.
+</p>
+
+</div>
+
+<div class="card"
+onclick="openSubject('Java')">
+
+<h3>Java</h3>
+
+<p>
+Marks not updated yet.
+</p>
+
+</div>
+
+<div class="card"
+onclick="openSubject('Python')">
+
+<h3>Python</h3>
+
+<p>
+Marks not updated yet.
+</p>
+
+</div>
+
+<div class="card"
+onclick="openSubject('Operating System')">
+
+<h3>Operating System</h3>
+
+<p>
+Marks not updated yet.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SUBJECT DETAILS -->
+
+<div id="subjectDetailsPage"
+class="page"
+style="display:none;">
+
+<h1 id="subjectTitle">
+Subject Details
+</h1>
+
+<div class="card">
+
+<table>
+
+<tr>
+<th align="left">Exam</th>
+<th align="left">Marks</th>
+</tr>
+
+<tr>
+<td>Mid-1</td>
+<td id="mid1View">0</td>
+</tr>
+
+<tr>
+<td>Mid-2</td>
+<td id="mid2View">0</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ANALYTICS -->
+
+<div id="analyticsPage"
+class="page"
+style="display:none;">
+
+<h1>Performance Analytics</h1>
+
+<div class="card">
+
+<p>
+Performance analytics will appear here.
+</p>
+
+</div>
+
+</div>
+
+<!-- ANNOUNCEMENTS -->
+
+<div id="announcementsPage"
+class="page"
+style="display:none;">
+
+<h1>Announcements</h1>
+
+<div class="card">
+
+<p>
+No announcements available.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TEACHER WEBSITE -->
+
+<div id="teacherWebsite">
+
+<nav>
+
+<div class="logo">
+Teacher Dashboard
+</div>
+
+</nav>
+
+<div class="dashboard">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Teacher Panel</h2>
+
+<ul>
+
+<li onclick="showTeacherPage('teacherHome')">
+Dashboard
+</li>
+
+<li onclick="showTeacherPage('studentsPage')">
+Students
+</li>
+
+<li onclick="showTeacherPage('performancePage')">
+Performance
+</li>
+
+<li onclick="teacherLogout()">
+Logout
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- HOME -->
+
+<div id="teacherHome"
+class="teacher-page">
+
+<h1>Teacher Dashboard</h1>
+
+<div class="stats">
+
+<div class="stat-box">
+<h3>Pass Percentage</h3>
+<p>78%</p>
+</div>
+
+<div class="stat-box">
+<h3>Fail Percentage</h3>
+<p>22%</p>
+</div>
+
+<div class="stat-box">
+<h3>Total Students</h3>
+<p id="studentCount">0</p>
+</div>
+
+<div class="stat-box">
+<h3>Total Exams</h3>
+<p>2</p>
+</div>
+
+</div>
+
+<br><br>
+
+<div class="card">
+
+<h2>Today's Timetable</h2>
+
+<br>
+
+<p>9:00 AM - DBMS</p>
+<p>10:00 AM - Java</p>
+<p>11:00 AM - Python</p>
+<p>2:00 PM - Operating System</p>
+
+</div>
+
+</div>
+
+<!-- STUDENTS -->
+
+<div id="studentsPage"
+class="teacher-page"
+style="display:none;">
+
+<h1>Students</h1>
+
+<div id="studentsList"
+class="cards">
+
+</div>
+
+</div>
+
+<!-- STUDENT DETAILS -->
+
+<div id="studentDetailsPage"
+class="teacher-page"
+style="display:none;">
+
+<h1 id="studentNameTitle">
+Student Details
+</h1>
+
+<div class="card">
+
+<h3>Update Student Marks</h3>
+
+<br>
+
+<input type="number"
+id="mid1Marks"
+placeholder="Mid-1 Marks"
+style="padding:15px;width:100%;margin-bottom:15px;border:none;border-radius:12px;">
+
+<input type="number"
+id="mid2Marks"
+placeholder="Mid-2 Marks"
+style="padding:15px;width:100%;margin-bottom:15px;border:none;border-radius:12px;">
+
+<button class="main-btn"
+onclick="saveStudentMarks()">
+
+Submit Marks
+
+</button>
+
+</div>
+
+</div>
+
+<!-- PERFORMANCE -->
+
+<div id="performancePage"
+class="teacher-page"
+style="display:none;">
+
+<h1>Overall Performance</h1>
+
+<div class="card">
+
+<p>
+Analytics and performance reports will appear here.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* USERS */
+
+let registeredUsers=
+JSON.parse(localStorage.getItem('users'))||[];
+
+/* OPEN LOGIN */
+
+function openLogin(){
+
+document.getElementById('authModal')
+.style.display='flex';
+
+showLogin();
+
+}
+
+/* CLOSE MODAL */
+
+function closeModal(){
+
+document.getElementById('authModal')
+.style.display='none';
+
+document.getElementById('teacherModal')
+.style.display='none';
+
+}
+
+/* OUTSIDE CLICK */
+
+window.onclick=function(event){
+
+const authModal=
+document.getElementById('authModal');
+
+const teacherModal=
+document.getElementById('teacherModal');
+
+if(event.target===authModal){
+
+closeModal();
+
+}
+
+if(event.target===teacherModal){
+
+closeModal();
+
+}
+
+}
+
+/* SHOW LOGIN */
+
+function showLogin(){
+
+document.getElementById('loginForm')
+.style.display='block';
+
+document.getElementById('registerForm')
+.style.display='none';
+
+}
+
+/* SHOW REGISTER */
+
+function showRegister(){
+
+document.getElementById('loginForm')
+.style.display='none';
+
+document.getElementById('registerForm')
+.style.display='block';
+
+}
+
+/* REGISTER */
+
+function registerUser(){
+
+const username=
+document.getElementById('registerUsername').value;
+
+const password=
+document.getElementById('registerPassword').value;
+
+if(username&&password){
+
+const existingUser=
+registeredUsers.find(user=>
+user.username===username
+);
+
+if(existingUser){
+
+alert('Username already exists');
+
+return;
+
+}
+
+const newUser={
+
+username:username,
+password:password,
+
+attendance:0,
+marks:0,
+mid1:0,
+mid2:0,
+subjects:['DBMS','Java','Python','Operating System'],
+performance:'No Data'
+
+};
+
+registeredUsers.push(newUser);
+
+localStorage.setItem(
+'users',
+JSON.stringify(registeredUsers)
+);
+
+localStorage.setItem(
+'currentUser',
+JSON.stringify(newUser)
+);
+
+alert('Account created successfully');
+
+closeModal();
+
+loadStudentDashboard();
+
+}
+else{
+
+alert('Please fill all details');
+
+}
+
+}
+
+/* LOGIN */
+
+function loginUser(){
+
+const username=
+document.getElementById('loginUsername').value;
+
+const password=
+document.getElementById('loginPassword').value;
+
+const matchedUser=
+registeredUsers.find(user=>
+user.username===username &&
+user.password===password
+);
+
+if(matchedUser){
+
+localStorage.setItem(
+'currentUser',
+JSON.stringify(matchedUser)
+);
+
+alert('Login successful');
+
+closeModal();
+
+loadStudentDashboard();
+
+}
+else{
+
+alert('Incorrect username or password');
+
+}
+
+}
+
+/* LOAD STUDENT DASHBOARD */
+
+function loadStudentDashboard(){
+
+document.getElementById('summaryPage')
+.style.display='none';
+
+document.getElementById('website')
+.style.display='block';
+
+document.getElementById('teacherWebsite')
+.style.display='none';
+
+loadUserData();
+
+}
+
+/* LOAD USER DATA */
+
+function loadUserData(){
+
+const currentUser=
+JSON.parse(localStorage.getItem('currentUser'));
+
+if(currentUser){
+
+document.getElementById('attendanceText')
+.innerText=
+currentUser.attendance+'%';
+
+document.getElementById('marksText')
+.innerText=
+currentUser.marks;
+
+document.getElementById('subjectsText')
+.innerText=
+currentUser.subjects.length;
+
+document.getElementById('performanceText')
+.innerText=
+currentUser.performance;
+
+document.getElementById('mid1View')
+.innerText=
+currentUser.mid1;
+
+document.getElementById('mid2View')
+.innerText=
+currentUser.mid2;
+
+document.getElementById('dbmsMarks')
+.innerText=
+'Total Marks : '+currentUser.marks;
+
+}
+
+}
+
+/* LOGOUT */
+
+function logoutUser(){
+
+localStorage.removeItem('currentUser');
+
+location.reload();
+
+}
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId){
+
+const allPages=
+document.querySelectorAll('.page');
+
+allPages.forEach(page=>{
+
+page.style.display='none';
+
+});
+
+document.getElementById(pageId)
+.style.display='block';
+
+}
+
+/* OPEN SUBJECT */
+
+function openSubject(subjectName){
+
+showPage('subjectDetailsPage');
+
+document.getElementById('subjectTitle')
+.innerText=
+subjectName+' Marks Details';
+
+}
+
+/* TEACHER LOGIN */
+
+function openTeacherLogin(){
+
+document.getElementById('teacherModal')
+.style.display='flex';
+
+}
+
+/* TEACHER LOGIN CHECK */
+
+function teacherLogin(){
+
+const username=
+document.getElementById('teacherUsername').value;
+
+const password=
+document.getElementById('teacherPassword').value;
+
+if(
+username==='teach123' &&
+password==='123456'
+){
+
+document.getElementById('summaryPage')
+.style.display='none';
+
+document.getElementById('authModal')
+.style.display='none';
+
+document.getElementById('teacherModal')
+.style.display='none';
+
+document.getElementById('website')
+.style.display='none';
+
+document.getElementById('teacherWebsite')
+.style.display='block';
+
+loadStudents();
+
+}
+else{
+
+alert('Invalid Teacher Credentials');
+
+}
+
+}
+
+/* TEACHER PAGE NAVIGATION */
+
+function showTeacherPage(pageId){
+
+const pages=
+document.querySelectorAll('.teacher-page');
+
+pages.forEach(page=>{
+
+page.style.display='none';
+
+});
+
+document.getElementById(pageId)
+.style.display='block';
+
+}
+
+/* LOAD STUDENTS */
+
+function loadStudents(){
+
+const users=
+JSON.parse(localStorage.getItem('users'))||[];
+
+document.getElementById('studentCount')
+.innerText=
+users.length;
+
+const studentsList=
+document.getElementById('studentsList');
+
+studentsList.innerHTML='';
+
+users.forEach(user=>{
+
+studentsList.innerHTML+=`
+
+<div class="card"
+onclick="openStudent('${user.username}')">
+
+<h3>${user.username}</h3>
+
+<p>
+Attendance : ${user.attendance}%
+</p>
+
+<p>
+Marks : ${user.marks}
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* CURRENT STUDENT */
+
+let currentStudent='';
+
+/* OPEN STUDENT */
+
+function openStudent(username){
+
+currentStudent=username;
+
+showTeacherPage('studentDetailsPage');
+
+document.getElementById('studentNameTitle')
+.innerText=
+username+' Details';
+
+}
+
+/* SAVE MARKS */
+
+function saveStudentMarks(){
+
+const mid1=
+Number(
+document.getElementById('mid1Marks').value
+);
+
+const mid2=
+Number(
+document.getElementById('mid2Marks').value
+);
+
+let users=
+JSON.parse(localStorage.getItem('users'))||[];
+
+users=users.map(user=>{
+
+if(user.username===currentStudent){
+
+user.mid1=mid1;
+user.mid2=mid2;
+user.marks=mid1+mid2;
+user.performance='Updated';
+
+}
+
+return user;
+
+});
+
+localStorage.setItem(
+'users',
+JSON.stringify(users)
+);
+
+const currentUser=
+JSON.parse(localStorage.getItem('currentUser'));
+
+if(
+currentUser &&
+currentUser.username===currentStudent
+){
+
+currentUser.mid1=mid1;
+currentUser.mid2=mid2;
+currentUser.marks=mid1+mid2;
+currentUser.performance='Updated';
+
+localStorage.setItem(
+'currentUser',
+JSON.stringify(currentUser)
+);
+
+}
+
+alert('Marks Updated Successfully');
+
+loadStudents();
+
+}
+
+/* TEACHER LOGOUT */
+
+function teacherLogout(){
+
+location.reload();
+
+}
+
+/* AUTO LOGIN */
+
+window.onload=function(){
+
+const currentUser=
+JSON.parse(localStorage.getItem('currentUser'));
+
+if(currentUser){
+
+loadStudentDashboard();
+
+}
+
+};
+
+</script>
+
+</body>
+
+</html>
